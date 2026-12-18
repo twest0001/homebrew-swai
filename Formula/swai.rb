@@ -3,23 +3,31 @@
 class Swai < Formula
   desc "Git merge previews for agents working in parallel worktrees"
   homepage "https://github.com/twest0001/swai"
-  url "https://github.com/twest0001/swai/releases/download/v0.1.13/swai.pyz"
-  sha256 "8526873e96e7b3b1c3e3a004d4a08299c9704fa9a2b7f81a6efef004c99b67a4"
+  url "https://github.com/twest0001/swai/releases/download/v0.1.18/swai.pyz"
+  sha256 "25c971e48b231f983cc94d238c338fb83a09e970dc9c3f195f057ebb55379358"
   license "Apache-2.0"
 
   depends_on "git"
   depends_on "python@3.13"
 
+  # The storage add-on is its own zipapp: swai.pyz holds no storage code.
+  resource "swai-store" do
+    url "https://github.com/twest0001/swai/releases/download/v0.1.18/swai-store.pyz"
+    sha256 "71a74775640672a93b43a05293f51cb1e8eb2b648b47fe340133f103b58c5b3b"
+  end
+
   def install
     python = formula_opt_bin("python@3.13")/"python3.13"
     libexec.install "swai.pyz"
+    resource("swai-store").stage { libexec.install "swai-store.pyz" }
+    # swai hands swai backup, swai store ... and swai warm --apply to the swai-store program.
     (bin/"swai").write <<~EOS
       #!/bin/sh
-      exec "#{python}" "#{libexec}/swai.pyz" "$@"
+      SWAI_STORE="#{bin}/swai-store" exec "#{python}" "#{libexec}/swai.pyz" "$@"
     EOS
     (bin/"swai-store").write <<~EOS
       #!/bin/sh
-      exec "#{python}" "#{libexec}/swai.pyz" store "$@"
+      exec "#{python}" "#{libexec}/swai-store.pyz" "$@"
     EOS
     chmod 0755, [bin/"swai", bin/"swai-store"]
   end
@@ -34,6 +42,7 @@ class Swai < Formula
   test do
     assert_match "swai #{version}", shell_output("#{bin}/swai --version")
     assert_match "swai-store #{version}", shell_output("#{bin}/swai-store --version")
+    assert_match "swai-store #{version}", shell_output("#{bin}/swai store --version")
 
     # The commands below need a repository with a commit on main, and an identity to commit with.
     system "git", "init", "-q", "-b", "main"
