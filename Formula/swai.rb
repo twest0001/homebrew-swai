@@ -3,8 +3,8 @@
 class Swai < Formula
   desc "Git merge previews for agents working in parallel worktrees"
   homepage "https://github.com/twest0001/swai"
-  url "https://github.com/twest0001/swai/releases/download/v0.1.18/swai.pyz"
-  sha256 "25c971e48b231f983cc94d238c338fb83a09e970dc9c3f195f057ebb55379358"
+  url "https://github.com/twest0001/swai/releases/download/v0.2.0/swai.pyz"
+  sha256 "314280775d47f920edd0830e91c69ce9d1bd24ac239b1a91614e710042d17b3e"
   license "Apache-2.0"
 
   depends_on "git"
@@ -12,8 +12,8 @@ class Swai < Formula
 
   # The storage add-on is its own zipapp: swai.pyz holds no storage code.
   resource "swai-store" do
-    url "https://github.com/twest0001/swai/releases/download/v0.1.18/swai-store.pyz"
-    sha256 "71a74775640672a93b43a05293f51cb1e8eb2b648b47fe340133f103b58c5b3b"
+    url "https://github.com/twest0001/swai/releases/download/v0.2.0/swai-store.pyz"
+    sha256 "80aeae915bead7a6142e2878518d493fa193ea8840984f038792571d2dbc6255"
   end
 
   def install
