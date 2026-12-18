@@ -3,8 +3,8 @@
 class Swai < Formula
   desc "Git merge previews for agents working in parallel worktrees"
   homepage "https://github.com/twest0001/swai"
-  url "https://github.com/twest0001/swai/releases/download/v0.1.12/swai.pyz"
-  sha256 "4d7d776ba3130380a3917c6be9dd1e476d5bf0fd3259be1e0fc4e3b310cb7ac0"
+  url "https://github.com/twest0001/swai/releases/download/v0.1.13/swai.pyz"
+  sha256 "8526873e96e7b3b1c3e3a004d4a08299c9704fa9a2b7f81a6efef004c99b67a4"
   license "Apache-2.0"
 
   depends_on "git"
